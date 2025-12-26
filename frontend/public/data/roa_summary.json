@@ -3,12 +3,65 @@
         "report_date": "2023-12-31",
         "net_income": 120000.00,
         "total_assets": 10000000.00,
-        "roa_percentage": 1.20
-    },
-    {
-        "report_date": "2023-11-30",
-        "net_income": 115000.00,
-        "total_assets": 9900000.00,
-        "roa_percentage": 1.16
+        "roa_percentage": 1.20,
+        "drill_down": {
+            "sections": [
+                {
+                    "title": "Profitability Analysis",
+                    "items": [
+                        {
+                            "label": "Net Interest Income",
+                            "value": "ZMW 185k"
+                        },
+                        {
+                            "label": "Net Fee & Commission",
+                            "value": "ZMW 42k"
+                        },
+                        {
+                            "label": "Other Operating Income",
+                            "value": "ZMW 12k"
+                        },
+                        {
+                            "label": "Operating Expenses",
+                            "value": "ZMW (98k)"
+                        }
+                    ]
+                },
+                {
+                    "title": "Asset Composition",
+                    "items": [
+                        {
+                            "label": "Cash & Balances (BoZ)",
+                            "value": "ZMW 1.2M"
+                        },
+                        {
+                            "label": "Loans & Advances",
+                            "value": "ZMW 6.8M"
+                        },
+                        {
+                            "label": "Investment Securities",
+                            "value": "ZMW 1.5M"
+                        },
+                        {
+                            "label": "Property & Equipment",
+                            "value": "ZMW 500k"
+                        }
+                    ]
+                },
+                {
+                    "title": "Risk Metrics",
+                    "items": [
+                        {
+                            "label": "Non-Performing Loans",
+                            "value": "3.2%"
+                        },
+                        {
+                            "label": "Cost-to-Income Ratio",
+                            "value": "43.1%"
+                        }
+                    ]
+                }
+            ]
+        }
     }
 ]

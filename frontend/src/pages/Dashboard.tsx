@@ -1,14 +1,35 @@
 import { useEffect, useState } from "react"
+import { Link } from "react-router-dom"
 import { ROAWidget } from "@/components/kpis/ROAWidget"
 import { MetricWidget } from "@/components/kpis/MetricWidget"
 import { RevenueChart } from "@/components/kpis/RevenueChart"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { BarChart3, Users, ShieldCheck, Zap, FileInput } from "lucide-react"
+import { BarChart3, Users, ShieldCheck, Zap, FileInput, ChevronRight } from "lucide-react"
+
+interface MetricItem {
+    label: string
+    value: string
+}
+
+interface MetricDrillDown {
+    sections: {
+        title: string
+        items: MetricItem[]
+    }[]
+}
+
+interface MetricData {
+    value: number
+    change: number
+    trend: 'up' | 'down' | 'neutral'
+    summary_details: MetricItem[]
+    drill_down: MetricDrillDown
+}
 
 interface DashboardData {
-    nim: { value: number; change: number; trend: 'up' | 'down' | 'neutral'; details?: any[] }
-    active_customers: { value: number; change: number; trend: 'up' | 'down' | 'neutral'; details?: any[] }
-    compliance_score: { value: number; change: number; trend: 'up' | 'down' | 'neutral'; details?: any[] }
+    nim: MetricData
+    active_customers: MetricData
+    compliance_score: MetricData
     revenue_trend: { month: string; revenue: number }[]
 }
 
@@ -18,8 +39,10 @@ export function Dashboard() {
 
     useEffect(() => {
         async function fetchData() {
+            setLoading(true)
             try {
                 const response = await fetch('/data/dashboard_metrics.json')
+                if (!response.ok) throw new Error('Failed to fetch metrics')
                 const jsonData = await response.json()
                 setData(jsonData)
             } catch (error) {
@@ -35,7 +58,7 @@ export function Dashboard() {
         <div className="space-y-8">
             <div className="flex flex-col gap-1">
                 <h2 className="text-3xl font-bold tracking-tight text-foreground">Executive Overview</h2>
-                <p className="text-muted-foreground">Real-time insights for Zambia Operations.</p>
+                <p className="text-muted-foreground text-sm">Real-time Zambia operations intelligence and performance metrics.</p>
             </div>
 
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
@@ -49,7 +72,8 @@ export function Dashboard() {
                     icon={BarChart3}
                     description="vs last month"
                     loading={loading}
-                    details={data?.nim.details}
+                    summary_details={data?.nim.summary_details}
+                    drill_down={data?.nim.drill_down}
                 />
 
                 <MetricWidget
@@ -60,7 +84,8 @@ export function Dashboard() {
                     icon={Users}
                     description="new this month"
                     loading={loading}
-                    details={data?.active_customers.details}
+                    summary_details={data?.active_customers.summary_details}
+                    drill_down={data?.active_customers.drill_down}
                 />
 
                 <MetricWidget
@@ -71,37 +96,40 @@ export function Dashboard() {
                     icon={ShieldCheck}
                     description="BoZ regulations"
                     loading={loading}
-                    details={data?.compliance_score.details}
+                    summary_details={data?.compliance_score.summary_details}
+                    drill_down={data?.compliance_score.drill_down}
                 />
             </div>
 
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-7">
                 <RevenueChart data={data?.revenue_trend || []} loading={loading} />
 
-                <Card className="col-span-3 shadow-sm">
+                <Card className="col-span-3 shadow-sm border-zinc-200 dark:border-zinc-800">
                     <CardHeader>
-                        <CardTitle>Quick Actions</CardTitle>
+                        <CardTitle className="text-lg">Quick Actions</CardTitle>
                     </CardHeader>
                     <CardContent>
                         <div className="space-y-4">
-                            <div className="flex items-center p-3 border rounded-lg hover:bg-zinc-50 dark:hover:bg-zinc-900 transition-colors cursor-pointer gap-3">
-                                <div className="p-2 bg-primary/10 rounded-full text-primary">
-                                    <Zap className="h-4 w-4" />
+                            <Link to="/reports" className="flex items-center p-4 border rounded-xl hover:bg-zinc-50 dark:hover:bg-zinc-900 transition-all duration-200 cursor-pointer gap-4 group">
+                                <div className="p-3 bg-primary/10 rounded-xl text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
+                                    <Zap className="h-5 w-5" />
                                 </div>
-                                <div>
-                                    <p className="text-sm font-medium">Generate Daily Report</p>
-                                    <p className="text-xs text-muted-foreground">Export PDF for management</p>
+                                <div className="flex-1">
+                                    <p className="text-sm font-bold">Generate Daily Report</p>
+                                    <p className="text-xs text-muted-foreground">Export performance PDF for management</p>
                                 </div>
-                            </div>
-                            <div className="flex items-center p-3 border rounded-lg hover:bg-zinc-50 dark:hover:bg-zinc-900 transition-colors cursor-pointer gap-3">
-                                <div className="p-2 bg-primary/10 rounded-full text-primary">
-                                    <FileInput className="h-4 w-4" />
+                                <ChevronRight className="h-4 w-4 text-zinc-300 group-hover:text-primary transition-colors" />
+                            </Link>
+                            <Link to="/data-capture" className="flex items-center p-4 border rounded-xl hover:bg-zinc-50 dark:hover:bg-zinc-900 transition-all duration-200 cursor-pointer gap-4 group">
+                                <div className="p-3 bg-primary/10 rounded-xl text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
+                                    <FileInput className="h-5 w-5" />
                                 </div>
-                                <div>
-                                    <p className="text-sm font-medium">Capture KPI Data</p>
-                                    <p className="text-xs text-muted-foreground">Manual entry form</p>
+                                <div className="flex-1">
+                                    <p className="text-sm font-bold">Capture KPI Data</p>
+                                    <p className="text-xs text-muted-foreground">Standardized manual entry form</p>
                                 </div>
-                            </div>
+                                <ChevronRight className="h-4 w-4 text-zinc-300 group-hover:text-primary transition-colors" />
+                            </Link>
                         </div>
                     </CardContent>
                 </Card>

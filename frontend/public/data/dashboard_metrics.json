@@ -3,52 +3,203 @@
         "value": 5.8,
         "change": 0.2,
         "trend": "up",
-        "details": [
+        "summary_details": [
             {
                 "label": "Interest Income",
-                "value": "ZMW 1.2M",
-                "icon": "trending-up"
+                "value": "ZMW 1.2M"
             },
             {
                 "label": "Interest Expense",
-                "value": "ZMW 400k",
-                "icon": "trending-down"
+                "value": "ZMW 400k"
             }
-        ]
+        ],
+        "drill_down": {
+            "sections": [
+                {
+                    "title": "Yield on Assets",
+                    "items": [
+                        {
+                            "label": "SME & Retail Loans",
+                            "value": "12.4%"
+                        },
+                        {
+                            "label": "Corporate Loans",
+                            "value": "9.8%"
+                        },
+                        {
+                            "label": "Government Securities",
+                            "value": "14.2%"
+                        },
+                        {
+                            "label": "Bank Placements",
+                            "value": "4.5%"
+                        }
+                    ]
+                },
+                {
+                    "title": "Cost of Funds",
+                    "items": [
+                        {
+                            "label": "Savings Deposits",
+                            "value": "2.1%"
+                        },
+                        {
+                            "label": "Term Deposits",
+                            "value": "6.5%"
+                        },
+                        {
+                            "label": "Interbank Borrowing",
+                            "value": "8.2%"
+                        }
+                    ]
+                },
+                {
+                    "title": "Spread Analysis",
+                    "items": [
+                        {
+                            "label": "Gross Interest Spread",
+                            "value": "6.3%"
+                        },
+                        {
+                            "label": "Net Margin After Tax",
+                            "value": "4.2%"
+                        }
+                    ]
+                }
+            ]
+        }
     },
     "active_customers": {
         "value": 12450,
         "change": 150,
         "trend": "up",
-        "details": [
+        "summary_details": [
             {
                 "label": "Retail",
-                "value": "10,500",
-                "icon": "users"
+                "value": "10,500"
             },
             {
                 "label": "Corporate",
-                "value": "1,950",
-                "icon": "building"
+                "value": "1,950"
             }
-        ]
+        ],
+        "drill_down": {
+            "sections": [
+                {
+                    "title": "Customer Segments",
+                    "items": [
+                        {
+                            "label": "Mass Market",
+                            "value": "8,200"
+                        },
+                        {
+                            "label": "Premier/HNW",
+                            "value": "2,300"
+                        },
+                        {
+                            "label": "SME Business",
+                            "value": "1,600"
+                        },
+                        {
+                            "label": "Large Corporate",
+                            "value": "350"
+                        }
+                    ]
+                },
+                {
+                    "title": "Activity Metrics",
+                    "items": [
+                        {
+                            "label": "Active Monthly Users",
+                            "value": "88%"
+                        },
+                        {
+                            "label": "Inactive Account (90d)",
+                            "value": "1,494"
+                        },
+                        {
+                            "label": "Customer Churn (MTD)",
+                            "value": "0.4%"
+                        }
+                    ]
+                },
+                {
+                    "title": "Product Penetration",
+                    "items": [
+                        {
+                            "label": "Single Product Users",
+                            "value": "4,200"
+                        },
+                        {
+                            "label": "Multi-Product (3+)",
+                            "value": "3,150"
+                        }
+                    ]
+                }
+            ]
+        }
     },
     "compliance_score": {
         "value": 94,
         "change": -1,
         "trend": "down",
-        "details": [
+        "summary_details": [
             {
                 "label": "Pending Issues",
-                "value": "2",
-                "icon": "alert-circle"
+                "value": "2"
             },
             {
                 "label": "Audits Passed",
-                "value": "14/15",
-                "icon": "check-circle"
+                "value": "14/15"
             }
-        ]
+        ],
+        "drill_down": {
+            "sections": [
+                {
+                    "title": "Regulatory Ratios",
+                    "items": [
+                        {
+                            "label": "Liquidity Coverage Ratio",
+                            "value": "122%"
+                        },
+                        {
+                            "label": "Net Stable Funding Ratio",
+                            "value": "108%"
+                        },
+                        {
+                            "label": "Capital Adequacy Ratio",
+                            "value": "18.5%"
+                        }
+                    ]
+                },
+                {
+                    "title": "Audit Tracking",
+                    "items": [
+                        {
+                            "label": "Internal Audit Findings",
+                            "value": "5 Resolved"
+                        },
+                        {
+                            "label": "BoZ On-site Feedback",
+                            "value": "2 Pending"
+                        }
+                    ]
+                },
+                {
+                    "title": "AML/KYC Status",
+                    "items": [
+                        {
+                            "label": "KYC Completion Rate",
+                            "value": "99.4%"
+                        },
+                        {
+                            "label": "Suspicious Activity Alerts",
+                            "value": "12 New"
+                        }
+                    ]
+                }
+            ]
+        }
     },
     "revenue_trend": [
         {

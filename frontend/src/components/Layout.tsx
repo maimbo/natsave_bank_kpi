@@ -7,19 +7,24 @@ import {
     TrendingUp,
     FileText
 } from "lucide-react"
+import { Link, useLocation } from "react-router-dom"
 
 export function Layout({ children }: { children: React.ReactNode }) {
-    // Mock active state for visual demonstration, practically this would use routing location
-    const activePath = "Dashboard";
+    const location = useLocation();
 
     const menuItems = [
-        { name: "Dashboard", icon: LayoutDashboard, href: "#" },
-        { name: "Data Capture", icon: FileInput, href: "#" },
-        { name: "Automations", icon: Workflow, href: "#" },
-        { name: "Stats", icon: BarChart2, href: "#" },
-        { name: "Analysis", icon: TrendingUp, href: "#" },
-        { name: "Reports", icon: FileText, href: "#" },
+        { name: "Dashboard", icon: LayoutDashboard, href: "/dashboard" },
+        { name: "Data Capture", icon: FileInput, href: "/data-capture" },
+        { name: "Automations", icon: Workflow, href: "/automations" },
+        { name: "Stats", icon: BarChart2, href: "/stats" },
+        { name: "Analysis", icon: TrendingUp, href: "/analysis" },
+        { name: "Reports", icon: FileText, href: "/reports" },
     ];
+
+    const getActiveTitle = () => {
+        const activeItem = menuItems.find(item => location.pathname.startsWith(item.href));
+        return activeItem ? activeItem.name : "Overview";
+    };
 
     return (
         <div className="flex h-screen bg-zinc-50 dark:bg-zinc-950 text-foreground font-sans">
@@ -39,11 +44,11 @@ export function Layout({ children }: { children: React.ReactNode }) {
                         Main Menu
                     </p>
                     {menuItems.map((item) => {
-                        const isActive = activePath === item.name;
+                        const isActive = location.pathname.startsWith(item.href);
                         return (
-                            <a
+                            <Link
                                 key={item.name}
-                                href={item.href}
+                                to={item.href}
                                 className={`flex items-center gap-3 px-4 py-2.5 rounded-md text-sm font-medium transition-all duration-200
                   ${isActive
                                         ? "bg-primary text-primary-foreground shadow-md shadow-primary/20"
@@ -52,7 +57,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                             >
                                 <item.icon className={`h-4 w-4 ${isActive ? "text-primary-foreground" : ""}`} />
                                 {item.name}
-                            </a>
+                            </Link>
                         )
                     })}
                 </nav>
@@ -73,7 +78,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
             {/* Main Content */}
             <main className="flex-1 flex flex-col overflow-hidden">
                 <header className="h-16 flex items-center justify-between px-8 border-b bg-card/50 backdrop-blur-sm sticky top-0 z-10">
-                    <h1 className="text-lg font-semibold text-foreground">Dashboard Overview</h1>
+                    <h1 className="text-lg font-semibold text-foreground">{getActiveTitle()}</h1>
                     <div className="flex items-center gap-4">
                         {/* Header Actions placeholder */}
                         <div className="h-8 w-8 rounded-full bg-zinc-200 dark:bg-zinc-800 animate-pulse"></div>

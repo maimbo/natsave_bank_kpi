@@ -53,7 +53,7 @@ export function RevenueChart({ data, loading }: RevenueChartProps) {
                         <Tooltip
                             cursor={{ fill: 'transparent' }}
                             contentStyle={{ borderRadius: '8px', border: 'none', boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)' }}
-                            formatter={(value: number) => [`ZMW ${value.toLocaleString()}`, 'Revenue']}
+                            formatter={(value: any) => [`ZMW ${value.toLocaleString()}`, 'Revenue']}
                         />
                         <Bar
                             dataKey="revenue"

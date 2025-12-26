@@ -1,13 +1,34 @@
 import { useEffect, useState } from "react"
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
-import { TrendingUp, ArrowUpRight, Activity } from "lucide-react"
+import { TrendingUp, ArrowUpRight, ChevronRight, PieChart } from "lucide-react"
 import { Skeleton } from "@/components/ui/skeleton"
+import {
+    Sheet,
+    SheetContent,
+    SheetDescription,
+    SheetHeader,
+    SheetTitle,
+    SheetTrigger,
+} from "@/components/ui/sheet"
+
+interface DrillDownItem {
+    label: string
+    value: string
+}
+
+interface DrillDownBlock {
+    title: string
+    items: DrillDownItem[]
+}
 
 interface ROAData {
     report_date: string
     net_income: number
     total_assets: number
     roa_percentage: number
+    drill_down?: {
+        sections: DrillDownBlock[]
+    }
 }
 
 export function ROAWidget() {
@@ -17,6 +38,7 @@ export function ROAWidget() {
 
     useEffect(() => {
         async function fetchData() {
+            setLoading(true)
             try {
                 const response = await fetch('/data/roa_summary.json')
                 if (!response.ok) throw new Error('Failed to fetch data')
@@ -38,36 +60,28 @@ export function ROAWidget() {
         fetchData()
     }, [])
 
-    if (error) {
-        return (
-            <Card className="border-destructive/50 shadow-sm">
-                <CardHeader className="flex flex-row items-center justify-between pb-2">
-                    <CardTitle className="text-sm font-medium">Return on Assets</CardTitle>
-                    <Activity className="h-4 w-4 text-muted-foreground" />
-                </CardHeader>
-                <CardContent>
-                    <div className="text-sm text-destructive font-medium">{error}</div>
-                </CardContent>
-            </Card>
-        )
-    }
-
-    return (
-        <Card className="shadow-sm hover:shadow-md transition-shadow duration-300 border-zinc-200 dark:border-zinc-800">
+    const CardContentRender = (
+        <Card className={`group relative h-full shadow-sm transition-all duration-300 border-zinc-200 dark:border-zinc-800 ${data?.drill_down ? 'cursor-pointer hover:shadow-md hover:border-primary/50' : ''}`}>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                 <div className="space-y-1">
                     <CardTitle className="text-sm font-medium text-muted-foreground">Return on Assets (ROA)</CardTitle>
-                    <CardDescription className="text-xs">Profitability relative to total assets</CardDescription>
+                    <CardDescription className="text-[10px] uppercase font-bold tracking-tighter opacity-70 group-hover:opacity-100 transition-opacity">Profitability Intensity</CardDescription>
                 </div>
-                <div className="p-2 bg-green-50 dark:bg-green-900/20 rounded-full">
-                    <TrendingUp className="h-4 w-4 text-green-600 dark:text-green-400" />
+                <div className="p-2 bg-emerald-50 dark:bg-emerald-900/20 rounded-full group-hover:bg-emerald-100 dark:group-hover:bg-emerald-900/40 transition-colors">
+                    <TrendingUp className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
                 </div>
             </CardHeader>
             <CardContent>
                 {loading ? (
-                    <div className="space-y-2">
-                        <Skeleton className="h-8 w-24" />
-                        <Skeleton className="h-4 w-16" />
+                    <div className="space-y-4">
+                        <div className="space-y-2">
+                            <Skeleton className="h-8 w-24" />
+                            <Skeleton className="h-4 w-16" />
+                        </div>
+                        <div className="grid grid-cols-2 gap-4 pt-4 border-t">
+                            <Skeleton className="h-10 w-full" />
+                            <Skeleton className="h-10 w-full" />
+                        </div>
                     </div>
                 ) : (
                     <div className="space-y-4">
@@ -75,31 +89,109 @@ export function ROAWidget() {
                             <span className="text-3xl font-bold tracking-tight text-foreground">
                                 {data?.roa_percentage}%
                             </span>
-                            <span className="text-sm font-medium text-green-600 dark:text-green-500 flex items-center">
-                                <ArrowUpRight className="h-3 w-3 mr-0.5" />
+                            <span className="text-sm font-semibold text-emerald-600 dark:text-emerald-500 flex items-center">
+                                <ArrowUpRight className="h-4 w-4 mr-0.5" />
                                 4.5%
                             </span>
                         </div>
 
-                        <div className="grid grid-cols-2 gap-4 pt-4 border-t">
+                        <div className="grid grid-cols-2 gap-4 pt-4 border-t border-zinc-100 dark:border-zinc-800">
                             <div className="space-y-1">
-                                <p className="text-xs text-muted-foreground">Net Income</p>
-                                <p className="text-sm font-semibold flex items-center">
-                                    <span className="text-xs text-muted-foreground mr-1">ZMW</span>
+                                <p className="text-[10px] uppercase font-bold text-zinc-400 tracking-wider">Net Income</p>
+                                <p className="text-sm font-bold flex items-center text-zinc-700 dark:text-zinc-300">
+                                    <span className="text-[10px] text-zinc-400 mr-1 font-normal">ZMW</span>
                                     {data?.net_income.toLocaleString()}
                                 </p>
                             </div>
                             <div className="space-y-1">
-                                <p className="text-xs text-muted-foreground">Total Assets</p>
-                                <p className="text-sm font-semibold flex items-center">
-                                    <span className="text-xs text-muted-foreground mr-1">ZMW</span>
+                                <p className="text-[10px] uppercase font-bold text-zinc-400 tracking-wider">Total Assets</p>
+                                <p className="text-sm font-bold flex items-center text-zinc-700 dark:text-zinc-300">
+                                    <span className="text-[10px] text-zinc-400 mr-1 font-normal">ZMW</span>
                                     {(data?.total_assets! / 1000000).toFixed(1)}M
                                 </p>
                             </div>
                         </div>
+
+                        {data?.drill_down && (
+                            <div className="absolute bottom-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                                <ChevronRight className="h-4 w-4 text-primary" />
+                            </div>
+                        )}
                     </div>
                 )}
             </CardContent>
         </Card>
+    )
+
+    if (error) {
+        return (
+            <Card className="border-destructive/50 shadow-sm opacity-80 h-full">
+                <CardHeader className="flex flex-row items-center justify-between pb-2">
+                    <CardTitle className="text-sm font-medium">Return on Assets</CardTitle>
+                    <PieChart className="h-4 w-4 text-muted-foreground" />
+                </CardHeader>
+                <CardContent>
+                    <div className="text-sm text-destructive font-medium bg-destructive/10 p-3 rounded-lg border border-destructive/20">{error}</div>
+                </CardContent>
+            </Card>
+        )
+    }
+
+    if (!data?.drill_down) {
+        return CardContentRender
+    }
+
+    return (
+        <Sheet>
+            <SheetTrigger asChild>
+                <div className="h-full">
+                    {CardContentRender}
+                </div>
+            </SheetTrigger>
+            <SheetContent className="w-full sm:max-w-md overflow-y-auto">
+                <SheetHeader className="pb-6 border-b">
+                    <div className="flex items-center gap-2 mb-2">
+                        <div className="p-2 bg-emerald-50 dark:bg-emerald-900/20 rounded-lg text-emerald-600">
+                            <TrendingUp className="h-5 w-5" />
+                        </div>
+                        <SheetTitle className="text-xl">Return on Assets (ROA)</SheetTitle>
+                    </div>
+                    <SheetDescription className="text-left">
+                        Financial statement breakdown contributing to {data.roa_percentage}% ROA.
+                    </SheetDescription>
+                </SheetHeader>
+
+                <div className="mt-8 space-y-8 pb-8">
+                    {/* Primary Highlight */}
+                    <div className="p-6 bg-emerald-50/30 dark:bg-emerald-900/10 rounded-2xl border border-emerald-100 dark:border-emerald-900/30">
+                        <p className="text-sm font-medium text-emerald-800 dark:text-emerald-400 uppercase tracking-widest mb-1">Efficiency Ratio</p>
+                        <div className="flex items-baseline gap-2">
+                            <span className="text-4xl font-bold text-emerald-700 dark:text-emerald-300 tracking-tight">{data.roa_percentage}%</span>
+                            <span className="text-sm font-semibold text-emerald-600 flex items-center">
+                                <ArrowUpRight className="h-4 w-4" />
+                                4.5% vs Q3
+                            </span>
+                        </div>
+                    </div>
+
+                    {/* Granular Sections */}
+                    {data.drill_down.sections.map((section, sIdx) => (
+                        <div key={sIdx} className="space-y-4">
+                            <h4 className="text-xs font-bold text-zinc-400 dark:text-zinc-500 uppercase tracking-[0.2em] px-1">
+                                {section.title}
+                            </h4>
+                            <div className="grid gap-3">
+                                {section.items.map((item, iIdx) => (
+                                    <div key={iIdx} className="flex items-center justify-between p-4 rounded-xl border bg-card/50 hover:bg-zinc-50 dark:hover:bg-zinc-900 transition-colors shadow-sm">
+                                        <span className="text-sm font-medium text-zinc-600 dark:text-zinc-400">{item.label}</span>
+                                        <span className="font-bold text-zinc-900 dark:text-zinc-100">{item.value}</span>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    ))}
+                </div>
+            </SheetContent>
+        </Sheet>
     )
 }
