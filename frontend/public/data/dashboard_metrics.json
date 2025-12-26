@@ -1,0 +1,79 @@
+{
+    "nim": {
+        "value": 5.8,
+        "change": 0.2,
+        "trend": "up",
+        "details": [
+            {
+                "label": "Interest Income",
+                "value": "ZMW 1.2M",
+                "icon": "trending-up"
+            },
+            {
+                "label": "Interest Expense",
+                "value": "ZMW 400k",
+                "icon": "trending-down"
+            }
+        ]
+    },
+    "active_customers": {
+        "value": 12450,
+        "change": 150,
+        "trend": "up",
+        "details": [
+            {
+                "label": "Retail",
+                "value": "10,500",
+                "icon": "users"
+            },
+            {
+                "label": "Corporate",
+                "value": "1,950",
+                "icon": "building"
+            }
+        ]
+    },
+    "compliance_score": {
+        "value": 94,
+        "change": -1,
+        "trend": "down",
+        "details": [
+            {
+                "label": "Pending Issues",
+                "value": "2",
+                "icon": "alert-circle"
+            },
+            {
+                "label": "Audits Passed",
+                "value": "14/15",
+                "icon": "check-circle"
+            }
+        ]
+    },
+    "revenue_trend": [
+        {
+            "month": "Jul",
+            "revenue": 450000
+        },
+        {
+            "month": "Aug",
+            "revenue": 480000
+        },
+        {
+            "month": "Sep",
+            "revenue": 470000
+        },
+        {
+            "month": "Oct",
+            "revenue": 520000
+        },
+        {
+            "month": "Nov",
+            "revenue": 510000
+        },
+        {
+            "month": "Dec",
+            "revenue": 580000
+        }
+    ]
+}

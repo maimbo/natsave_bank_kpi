@@ -1,0 +1,14 @@
+[
+    {
+        "report_date": "2023-12-31",
+        "net_income": 120000.00,
+        "total_assets": 10000000.00,
+        "roa_percentage": 1.20
+    },
+    {
+        "report_date": "2023-11-30",
+        "net_income": 115000.00,
+        "total_assets": 9900000.00,
+        "roa_percentage": 1.16
+    }
+]
