@@ -20,19 +20,87 @@
                     "items": [
                         {
                             "label": "SME & Retail Loans",
-                            "value": "12.4%"
+                            "value": "12.4%",
+                            "sub_items": [
+                                {
+                                    "label": "Personal Unsecured",
+                                    "value": "18.5%"
+                                },
+                                {
+                                    "label": "Mortgages",
+                                    "value": "11.2%"
+                                },
+                                {
+                                    "label": "Vehicle Finance",
+                                    "value": "13.8%"
+                                },
+                                {
+                                    "label": "SME Working Capital",
+                                    "value": "14.5%"
+                                }
+                            ]
                         },
                         {
                             "label": "Corporate Loans",
-                            "value": "9.8%"
+                            "value": "9.8%",
+                            "sub_items": [
+                                {
+                                    "label": "Mining Sector",
+                                    "value": "8.5%"
+                                },
+                                {
+                                    "label": "Agri-Business",
+                                    "value": "10.2%"
+                                },
+                                {
+                                    "label": "Manufacturing",
+                                    "value": "9.5%"
+                                },
+                                {
+                                    "label": "Trade Finance",
+                                    "value": "11.0%"
+                                }
+                            ]
                         },
                         {
                             "label": "Government Securities",
-                            "value": "14.2%"
+                            "value": "14.2%",
+                            "sub_items": [
+                                {
+                                    "label": "Treasury Bills (91d)",
+                                    "value": "13.5%"
+                                },
+                                {
+                                    "label": "Treasury Bills (182d)",
+                                    "value": "14.1%"
+                                },
+                                {
+                                    "label": "GRZ Bonds (3yr)",
+                                    "value": "15.2%"
+                                },
+                                {
+                                    "label": "GRZ Bonds (5yr)",
+                                    "value": "16.5%"
+                                }
+                            ]
                         },
                         {
                             "label": "Bank Placements",
-                            "value": "4.5%"
+                            "value": "4.5%",
+                            "sub_items": [
+                                {
+                                    "label": "Overnight Lending",
+                                    "value": "4.2%"
+                                },
+                                {
+                                    "label": "Term Deposits (Local)",
+                                    "value": "5.1%"
+                                },
+                                {
+                                    "label": "Foreign Placements",
+                                    "value": "3.8%"
+                                }
+                            ]
                         }
                     ]
                 },
@@ -41,15 +109,65 @@
                     "items": [
                         {
                             "label": "Savings Deposits",
-                            "value": "2.1%"
+                            "value": "2.1%",
+                            "sub_items": [
+                                {
+                                    "label": "Ordinary Savings",
+                                    "value": "1.5%"
+                                },
+                                {
+                                    "label": "Premium Savers",
+                                    "value": "3.2%"
+                                },
+                                {
+                                    "label": "Student Accounts",
+                                    "value": "0.5%"
+                                },
+                                {
+                                    "label": "Village Banking",
+                                    "value": "2.8%"
+                                }
+                            ]
                         },
                         {
                             "label": "Term Deposits",
-                            "value": "6.5%"
+                            "value": "6.5%",
+                            "sub_items": [
+                                {
+                                    "label": "Fixed Deposit (30d)",
+                                    "value": "5.5%"
+                                },
+                                {
+                                    "label": "Fixed Deposit (90d)",
+                                    "value": "6.8%"
+                                },
+                                {
+                                    "label": "Fixed Deposit (1yr)",
+                                    "value": "8.5%"
+                                },
+                                {
+                                    "label": "Corporate Bulk",
+                                    "value": "7.2%"
+                                }
+                            ]
                         },
                         {
                             "label": "Interbank Borrowing",
-                            "value": "8.2%"
+                            "value": "8.2%",
+                            "sub_items": [
+                                {
+                                    "label": "BoZ Overnight",
+                                    "value": "9.0%"
+                                },
+                                {
+                                    "label": "Local Bank Line",
+                                    "value": "7.8%"
+                                },
+                                {
+                                    "label": "Repo Agreement",
+                                    "value": "8.1%"
+                                }
+                            ]
                         }
                     ]
                 },
@@ -58,11 +176,31 @@
                     "items": [
                         {
                             "label": "Gross Interest Spread",
-                            "value": "6.3%"
+                            "value": "6.3%",
+                            "sub_items": [
+                                {
+                                    "label": "Local Currency Spread",
+                                    "value": "7.1%"
+                                },
+                                {
+                                    "label": "Foreign Currency Spread",
+                                    "value": "4.5%"
+                                }
+                            ]
                         },
                         {
                             "label": "Net Margin After Tax",
-                            "value": "4.2%"
+                            "value": "4.2%",
+                            "sub_items": [
+                                {
+                                    "label": "Effective Tax Rate",
+                                    "value": "35%"
+                                },
+                                {
+                                    "label": "Risk Adjusted Margin",
+                                    "value": "3.8%"
+                                }
+                            ]
                         }
                     ]
                 }
@@ -90,19 +228,67 @@
                     "items": [
                         {
                             "label": "Mass Market",
-                            "value": "8,200"
+                            "value": "8,200",
+                            "sub_items": [
+                                {
+                                    "label": "Students",
+                                    "value": "2,400"
+                                },
+                                {
+                                    "label": "Employeed",
+                                    "value": "3,800"
+                                },
+                                {
+                                    "label": "Informal Sector",
+                                    "value": "2,000"
+                                }
+                            ]
                         },
                         {
                             "label": "Premier/HNW",
-                            "value": "2,300"
+                            "value": "2,300",
+                            "sub_items": [
+                                {
+                                    "label": "Affluent",
+                                    "value": "1,500"
+                                },
+                                {
+                                    "label": "High Net Worth",
+                                    "value": "800"
+                                }
+                            ]
                         },
                         {
                             "label": "SME Business",
-                            "value": "1,600"
+                            "value": "1,600",
+                            "sub_items": [
+                                {
+                                    "label": "Sole Trader",
+                                    "value": "950"
+                                },
+                                {
+                                    "label": "Partnership",
+                                    "value": "320"
+                                },
+                                {
+                                    "label": "Limited Company",
+                                    "value": "330"
+                                }
+                            ]
                         },
                         {
                             "label": "Large Corporate",
-                            "value": "350"
+                            "value": "350",
+                            "sub_items": [
+                                {
+                                    "label": "Local Corporate",
+                                    "value": "210"
+                                },
+                                {
+                                    "label": "MNCs",
+                                    "value": "140"
+                                }
+                            ]
                         }
                     ]
                 },
@@ -111,15 +297,45 @@
                     "items": [
                         {
                             "label": "Active Monthly Users",
-                            "value": "88%"
+                            "value": "88%",
+                            "sub_items": [
+                                {
+                                    "label": "Mobile App",
+                                    "value": "65%"
+                                },
+                                {
+                                    "label": "Internet Banking",
+                                    "value": "23%"
+                                }
+                            ]
                         },
                         {
                             "label": "Inactive Account (90d)",
-                            "value": "1,494"
+                            "value": "1,494",
+                            "sub_items": [
+                                {
+                                    "label": "Dormant",
+                                    "value": "450"
+                                },
+                                {
+                                    "label": "Unclaimed",
+                                    "value": "1,044"
+                                }
+                            ]
                         },
                         {
                             "label": "Customer Churn (MTD)",
-                            "value": "0.4%"
+                            "value": "0.4%",
+                            "sub_items": [
+                                {
+                                    "label": "Voluntary",
+                                    "value": "0.1%"
+                                },
+                                {
+                                    "label": "Involuntary",
+                                    "value": "0.3%"
+                                }
+                            ]
                         }
                     ]
                 },
@@ -128,11 +344,31 @@
                     "items": [
                         {
                             "label": "Single Product Users",
-                            "value": "4,200"
+                            "value": "4,200",
+                            "sub_items": [
+                                {
+                                    "label": "Savings Only",
+                                    "value": "3,100"
+                                },
+                                {
+                                    "label": "Current Only",
+                                    "value": "1,100"
+                                }
+                            ]
                         },
                         {
                             "label": "Multi-Product (3+)",
-                            "value": "3,150"
+                            "value": "3,150",
+                            "sub_items": [
+                                {
+                                    "label": "Main Banked",
+                                    "value": "1,800"
+                                },
+                                {
+                                    "label": "Cross-Sold",
+                                    "value": "1,350"
+                                }
+                            ]
                         }
                     ]
                 }
@@ -160,15 +396,45 @@
                     "items": [
                         {
                             "label": "Liquidity Coverage Ratio",
-                            "value": "122%"
+                            "value": "122%",
+                            "sub_items": [
+                                {
+                                    "label": "HQLA Stock",
+                                    "value": "125%"
+                                },
+                                {
+                                    "label": "Net Cash Outflow",
+                                    "value": "119%"
+                                }
+                            ]
                         },
                         {
                             "label": "Net Stable Funding Ratio",
-                            "value": "108%"
+                            "value": "108%",
+                            "sub_items": [
+                                {
+                                    "label": "Available Stable Funding",
+                                    "value": "110%"
+                                },
+                                {
+                                    "label": "Required Stable Funding",
+                                    "value": "106%"
+                                }
+                            ]
                         },
                         {
                             "label": "Capital Adequacy Ratio",
-                            "value": "18.5%"
+                            "value": "18.5%",
+                            "sub_items": [
+                                {
+                                    "label": "Tier 1 Capital",
+                                    "value": "14.2%"
+                                },
+                                {
+                                    "label": "Tier 2 Capital",
+                                    "value": "4.3%"
+                                }
+                            ]
                         }
                     ]
                 },
@@ -177,11 +443,31 @@
                     "items": [
                         {
                             "label": "Internal Audit Findings",
-                            "value": "5 Resolved"
+                            "value": "5 Resolved",
+                            "sub_items": [
+                                {
+                                    "label": "IT Security",
+                                    "value": "2"
+                                },
+                                {
+                                    "label": "Operations",
+                                    "value": "3"
+                                }
+                            ]
                         },
                         {
                             "label": "BoZ On-site Feedback",
-                            "value": "2 Pending"
+                            "value": "2 Pending",
+                            "sub_items": [
+                                {
+                                    "label": "Governance",
+                                    "value": "1"
+                                },
+                                {
+                                    "label": "Consumer Protection",
+                                    "value": "1"
+                                }
+                            ]
                         }
                     ]
                 },
@@ -190,11 +476,31 @@
                     "items": [
                         {
                             "label": "KYC Completion Rate",
-                            "value": "99.4%"
+                            "value": "99.4%",
+                            "sub_items": [
+                                {
+                                    "label": "Retail",
+                                    "value": "99.8%"
+                                },
+                                {
+                                    "label": "Corporate",
+                                    "value": "98.1%"
+                                }
+                            ]
                         },
                         {
                             "label": "Suspicious Activity Alerts",
-                            "value": "12 New"
+                            "value": "12 New",
+                            "sub_items": [
+                                {
+                                    "label": "High Risk",
+                                    "value": "2"
+                                },
+                                {
+                                    "label": "Medium Risk",
+                                    "value": "10"
+                                }
+                            ]
                         }
                     ]
                 }

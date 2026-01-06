@@ -15,3 +15,6 @@
 - Then further for good UX, make each of the Level 2 overal stats clickable so that when clicked they take the user to the detail data in that section, more like a Parallax page effect
 - Try the following dimensions of the two sides of the full screen sidesheet as a ratio of 30% (left side, current summary data) and 70% (right side, more detail data).
 -  Have you understood this requirement, before proceeding to try to implement
+
+
+4) 

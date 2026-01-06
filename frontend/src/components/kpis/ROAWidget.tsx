@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react"
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
-import { TrendingUp, ArrowUpRight, ChevronRight, PieChart, Calendar } from "lucide-react"
+import { TrendingUp, ArrowUpRight, ChevronRight, PieChart, Calendar, Maximize2, Minimize2 } from "lucide-react"
 import { Skeleton } from "@/components/ui/skeleton"
+import { Button } from "@/components/ui/button"
+import { cn } from "@/lib/utils"
 import {
     Sheet,
     SheetContent,
@@ -15,6 +17,7 @@ import {
 interface DrillDownItem {
     label: string
     value: string
+    sub_items?: DrillDownItem[]
 }
 
 interface DrillDownBlock {
@@ -43,6 +46,8 @@ export function ROAWidget({ filterContext }: ROAWidgetProps) {
     const [data, setData] = useState<ROAData | null>(null)
     const [loading, setLoading] = useState(true)
     const [error, setError] = useState<string | null>(null)
+    const [isMaximized, setIsMaximized] = useState(false)
+    const [selectedItem, setSelectedItem] = useState<DrillDownItem | null>(null)
 
     useEffect(() => {
         async function fetchData() {
@@ -54,6 +59,10 @@ export function ROAWidget({ filterContext }: ROAWidgetProps) {
 
                 if (Array.isArray(jsonData) && jsonData.length > 0) {
                     setData(jsonData[0])
+                    // Set initial selected item if available
+                    if (jsonData[0].drill_down?.sections?.length > 0 && jsonData[0].drill_down.sections[0].items.length > 0) {
+                        setSelectedItem(jsonData[0].drill_down.sections[0].items[0])
+                    }
                 } else {
                     setError("No data available")
                 }
@@ -163,26 +172,39 @@ export function ROAWidget({ filterContext }: ROAWidgetProps) {
     }
 
     return (
-        <Sheet>
+        <Sheet onOpenChange={(open) => !open && setIsMaximized(false)}>
             <SheetTrigger asChild>
                 <div className="h-full">
                     {CardContentRender}
                 </div>
             </SheetTrigger>
-            <SheetContent className="w-full sm:max-w-md overflow-y-auto">
-                <SheetHeader className="pb-6">
-                    <div className="flex items-center gap-2 mb-2">
-                        <div className="p-2 bg-emerald-50 dark:bg-emerald-900/20 rounded-lg text-emerald-600">
-                            <TrendingUp className="h-5 w-5" />
+            <SheetContent className={cn(
+                "w-full overflow-hidden flex flex-col transition-all duration-300 ease-in-out p-0 gap-0",
+                isMaximized ? "max-w-[100vw] sm:max-w-[100vw] h-screen" : "sm:max-w-md"
+            )}>
+                <div className="p-6 pb-2 border-b">
+                    <div className="flex items-center justify-between mb-4">
+                        <div className="flex items-center gap-2">
+                            <div className="p-2 bg-emerald-50 dark:bg-emerald-900/20 rounded-lg text-emerald-600">
+                                <TrendingUp className="h-5 w-5" />
+                            </div>
+                            <SheetTitle className="text-xl">Return on Assets (ROA)</SheetTitle>
                         </div>
-                        <SheetTitle className="text-xl">Return on Assets (ROA)</SheetTitle>
+                        <Button
+                            variant="ghost"
+                            size="icon"
+                            onClick={() => setIsMaximized(!isMaximized)}
+                            className="h-8 w-8 text-muted-foreground hover:text-foreground mr-8"
+                        >
+                            {isMaximized ? <Minimize2 className="h-4 w-4" /> : <Maximize2 className="h-4 w-4" />}
+                        </Button>
                     </div>
                     <SheetDescription className="text-left mb-4">
                         Financial statement breakdown contributing to {data.roa_percentage}% ROA.
                     </SheetDescription>
 
                     {filterContext && (
-                        <div className="flex items-center justify-between py-2 border-t border-b border-zinc-100 dark:border-zinc-800">
+                        <div className="flex items-center justify-between py-2 border-t border-zinc-100 dark:border-zinc-800">
                             <Badge variant="outline" className="text-[10px] px-2 h-5 font-medium gap-1">
                                 <Calendar className="h-3 w-3" />
                                 FY {filterContext.year}
@@ -194,37 +216,94 @@ export function ROAWidget({ filterContext }: ROAWidgetProps) {
                             )}
                         </div>
                     )}
-                </SheetHeader>
+                </div>
 
-                <div className="mt-8 space-y-8 pb-8">
-                    {/* Primary Highlight */}
-                    <div className="p-6 bg-emerald-50/30 dark:bg-emerald-900/10 rounded-2xl border border-emerald-100 dark:border-emerald-900/30">
-                        <p className="text-sm font-medium text-emerald-800 dark:text-emerald-400 uppercase tracking-widest mb-1">Efficiency Ratio</p>
-                        <div className="flex items-baseline gap-2">
-                            <span className="text-4xl font-bold text-emerald-700 dark:text-emerald-300 tracking-tight">{data.roa_percentage}%</span>
-                            <span className="text-sm font-semibold text-emerald-600 flex items-center">
-                                <ArrowUpRight className="h-4 w-4" />
-                                4.5% vs Q3
-                            </span>
-                        </div>
-                    </div>
-
-                    {/* Granular Sections */}
-                    {data.drill_down.sections.map((section, sIdx) => (
-                        <div key={sIdx} className="space-y-4">
-                            <h4 className="text-xs font-bold text-zinc-400 dark:text-zinc-500 uppercase tracking-[0.2em] px-1">
-                                {section.title}
-                            </h4>
-                            <div className="grid gap-3">
-                                {section.items.map((item, iIdx) => (
-                                    <div key={iIdx} className="flex items-center justify-between p-4 rounded-xl border bg-card/50 hover:bg-zinc-50 dark:hover:bg-zinc-900 transition-colors shadow-sm">
-                                        <span className="text-sm font-medium text-zinc-600 dark:text-zinc-400">{item.label}</span>
-                                        <span className="font-bold text-zinc-900 dark:text-zinc-100">{item.value}</span>
-                                    </div>
-                                ))}
+                <div className={cn(
+                    "flex-1 overflow-auto",
+                    isMaximized ? "flex" : "block"
+                )}>
+                    {/* Left Pane (Level 2) - 30% width in Maximized mode */}
+                    <div className={cn(
+                        "p-6 space-y-8 overflow-y-auto border-r border-zinc-100 dark:border-zinc-800",
+                        isMaximized ? "w-[30%] bg-zinc-50/50 dark:bg-zinc-900/50" : "w-full"
+                    )}>
+                        {/* Primary Highlight */}
+                        <div className="p-6 bg-emerald-50/30 dark:bg-emerald-900/10 rounded-2xl border border-emerald-100 dark:border-emerald-900/30">
+                            <p className="text-sm font-medium text-emerald-800 dark:text-emerald-400 uppercase tracking-widest mb-1">Efficiency Ratio</p>
+                            <div className="flex items-baseline gap-2">
+                                <span className="text-4xl font-bold text-emerald-700 dark:text-emerald-300 tracking-tight">{data.roa_percentage}%</span>
+                                <span className="text-sm font-semibold text-emerald-600 flex items-center">
+                                    <ArrowUpRight className="h-4 w-4" />
+                                    4.5% vs Q3
+                                </span>
                             </div>
                         </div>
-                    ))}
+
+                        {/* Granular Sections */}
+                        {data.drill_down.sections.map((section, sIdx) => (
+                            <div key={sIdx} className="space-y-4">
+                                <h4 className="text-xs font-bold text-zinc-400 dark:text-zinc-500 uppercase tracking-[0.2em] px-1">
+                                    {section.title}
+                                </h4>
+                                <div className="grid gap-3">
+                                    {section.items.map((item, iIdx) => (
+                                        <div
+                                            key={iIdx}
+                                            onClick={() => isMaximized && setSelectedItem(item)}
+                                            className={cn(
+                                                "flex items-center justify-between p-4 rounded-xl border transition-all duration-200 shadow-sm cursor-pointer",
+                                                isMaximized && selectedItem === item
+                                                    ? "bg-emerald-600 text-white border-emerald-600 ring-2 ring-emerald-600/20"
+                                                    : "bg-card/50 hover:bg-zinc-50 dark:hover:bg-zinc-900 text-zinc-600 dark:text-zinc-400"
+                                            )}
+                                        >
+                                            <span className={cn("text-sm font-medium", isMaximized && selectedItem === item ? "text-emerald-50" : "")}>{item.label}</span>
+                                            <span className={cn("font-bold", isMaximized && selectedItem === item ? "text-white" : "text-zinc-900 dark:text-zinc-100")}>{item.value}</span>
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+
+                    {/* Right Pane (Level 3) - 70% width, ONLY visible in Maximized mode */}
+                    {isMaximized && (
+                        <div className="w-[70%] bg-background p-8 overflow-y-auto">
+                            {selectedItem ? (
+                                <div className="space-y-6 animate-in fade-in slide-in-from-right-4 duration-300">
+                                    <div className="flex items-center justify-between pb-6 border-b">
+                                        <div>
+                                            <h3 className="text-2xl font-bold text-foreground mb-1">{selectedItem.label}</h3>
+                                            <p className="text-muted-foreground">Detailed breakdown and composition analysis</p>
+                                        </div>
+                                        <div className="text-3xl font-bold text-emerald-600">{selectedItem.value}</div>
+                                    </div>
+
+                                    {selectedItem.sub_items && selectedItem.sub_items.length > 0 ? (
+                                        <div className="grid grid-cols-2 gap-4">
+                                            {selectedItem.sub_items.map((subItem, idx) => (
+                                                <div key={idx} className="p-5 rounded-xl border bg-card hover:shadow-md transition-shadow">
+                                                    <p className="text-sm font-medium text-muted-foreground mb-2">{subItem.label}</p>
+                                                    <p className="text-xl font-bold text-foreground">{subItem.value}</p>
+                                                </div>
+                                            ))}
+                                        </div>
+                                    ) : (
+                                        <div className="flex items-center justify-center h-64 text-muted-foreground border-2 border-dashed rounded-xl">
+                                            No detailed breakdown available for this metric
+                                        </div>
+                                    )}
+                                </div>
+                            ) : (
+                                <div className="flex flex-col items-center justify-center h-full text-muted-foreground">
+                                    <div className="p-4 bg-emerald-50 dark:bg-emerald-900/10 rounded-full mb-4">
+                                        <ArrowUpRight className="h-8 w-8 opacity-50 text-emerald-600" />
+                                    </div>
+                                    <p className="text-lg font-medium">Select a metric from the left to view details</p>
+                                </div>
+                            )}
+                        </div>
+                    )}
                 </div>
             </SheetContent>
         </Sheet>
