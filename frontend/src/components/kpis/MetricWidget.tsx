@@ -1,5 +1,6 @@
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { ArrowUpRight, ArrowDownRight, ChevronRight } from "lucide-react"
+import { Card, CardContent, CardHeader, CardTitle, CardFooter } from "@/components/ui/card"
+import { Badge } from "@/components/ui/badge"
+import { ArrowUpRight, ArrowDownRight, ChevronRight, Calendar } from "lucide-react"
 import type { LucideIcon } from "lucide-react"
 import { Skeleton } from "@/components/ui/skeleton"
 import {
@@ -35,6 +36,10 @@ interface MetricWidgetProps {
     loading?: boolean
     summary_details?: WidgetDetail[]
     drill_down?: DrillDownData
+    filterContext?: {
+        year: string
+        period?: string
+    }
 }
 
 export function MetricWidget({
@@ -46,18 +51,19 @@ export function MetricWidget({
     description,
     loading,
     summary_details,
-    drill_down
+    drill_down,
+    filterContext
 }: MetricWidgetProps) {
 
     const CardContentRender = (
-        <Card className={`group relative h-full shadow-sm transition-all duration-300 border-zinc-200 dark:border-zinc-800 ${drill_down ? 'cursor-pointer hover:shadow-md hover:border-primary/50' : ''}`}>
+        <Card className={`group relative h-full flex flex-col shadow-sm transition-all duration-300 border-zinc-200 dark:border-zinc-800 ${drill_down ? 'cursor-pointer hover:shadow-md hover:border-primary/50' : ''}`}>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                 <CardTitle className="text-sm font-medium text-muted-foreground">{title}</CardTitle>
                 <div className="p-2 bg-zinc-100 dark:bg-zinc-800 rounded-full group-hover:bg-primary/10 group-hover:text-primary transition-colors">
                     <Icon className="h-4 w-4 text-muted-foreground group-hover:text-primary" />
                 </div>
             </CardHeader>
-            <CardContent>
+            <CardContent className="flex-1">
                 {loading ? (
                     <div className="space-y-4">
                         <div className="space-y-2">
@@ -108,6 +114,19 @@ export function MetricWidget({
                     </div>
                 )}
             </CardContent>
+            {filterContext && (
+                <CardFooter className="py-3 bg-zinc-50/50 dark:bg-zinc-900/50 border-t flex items-center justify-between">
+                    <Badge variant="outline" className="text-[10px] px-2 h-5 font-medium bg-background gap-1">
+                        <Calendar className="h-3 w-3" />
+                        FY {filterContext.year}
+                    </Badge>
+                    {filterContext.period && filterContext.period !== 'All' && (
+                        <Badge variant="secondary" className="text-[10px] px-2 h-5 font-medium">
+                            {filterContext.period}
+                        </Badge>
+                    )}
+                </CardFooter>
+            )}
         </Card>
     )
 
@@ -123,16 +142,30 @@ export function MetricWidget({
                 </div>
             </SheetTrigger>
             <SheetContent className="w-full sm:max-w-md overflow-y-auto">
-                <SheetHeader className="pb-6 border-b">
+                <SheetHeader className="pb-6">
                     <div className="flex items-center gap-2 mb-2">
                         <div className="p-2 bg-primary/10 rounded-lg text-primary">
                             <Icon className="h-5 w-5" />
                         </div>
                         <SheetTitle className="text-xl">{title}</SheetTitle>
                     </div>
-                    <SheetDescription className="text-left">
+                    <SheetDescription className="text-left mb-4">
                         Deep dive analysis of {title} and contributing sub-metrics.
                     </SheetDescription>
+
+                    {filterContext && (
+                        <div className="flex items-center justify-between py-2 border-t border-b border-zinc-100 dark:border-zinc-800">
+                            <Badge variant="outline" className="text-[10px] px-2 h-5 font-medium gap-1">
+                                <Calendar className="h-3 w-3" />
+                                FY {filterContext.year}
+                            </Badge>
+                            {filterContext.period && filterContext.period !== 'All' && (
+                                <Badge variant="secondary" className="text-[10px] px-2 h-5 font-medium">
+                                    {filterContext.period}
+                                </Badge>
+                            )}
+                        </div>
+                    )}
                 </SheetHeader>
 
                 <div className="mt-8 space-y-8 pb-8">

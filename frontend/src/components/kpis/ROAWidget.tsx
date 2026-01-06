@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react"
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
-import { TrendingUp, ArrowUpRight, ChevronRight, PieChart } from "lucide-react"
+import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from "@/components/ui/card"
+import { Badge } from "@/components/ui/badge"
+import { TrendingUp, ArrowUpRight, ChevronRight, PieChart, Calendar } from "lucide-react"
 import { Skeleton } from "@/components/ui/skeleton"
 import {
     Sheet,
@@ -31,7 +32,14 @@ interface ROAData {
     }
 }
 
-export function ROAWidget() {
+interface ROAWidgetProps {
+    filterContext?: {
+        year: string
+        period?: string
+    }
+}
+
+export function ROAWidget({ filterContext }: ROAWidgetProps) {
     const [data, setData] = useState<ROAData | null>(null)
     const [loading, setLoading] = useState(true)
     const [error, setError] = useState<string | null>(null)
@@ -61,7 +69,7 @@ export function ROAWidget() {
     }, [])
 
     const CardContentRender = (
-        <Card className={`group relative h-full shadow-sm transition-all duration-300 border-zinc-200 dark:border-zinc-800 ${data?.drill_down ? 'cursor-pointer hover:shadow-md hover:border-primary/50' : ''}`}>
+        <Card className={`group relative h-full flex flex-col shadow-sm transition-all duration-300 border-zinc-200 dark:border-zinc-800 ${data?.drill_down ? 'cursor-pointer hover:shadow-md hover:border-primary/50' : ''}`}>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                 <div className="space-y-1">
                     <CardTitle className="text-sm font-medium text-muted-foreground">Return on Assets (ROA)</CardTitle>
@@ -71,7 +79,7 @@ export function ROAWidget() {
                     <TrendingUp className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
                 </div>
             </CardHeader>
-            <CardContent>
+            <CardContent className="flex-1">
                 {loading ? (
                     <div className="space-y-4">
                         <div className="space-y-2">
@@ -120,6 +128,19 @@ export function ROAWidget() {
                     </div>
                 )}
             </CardContent>
+            {filterContext && (
+                <CardFooter className="py-3 bg-zinc-50/50 dark:bg-zinc-900/50 border-t flex items-center justify-between">
+                    <Badge variant="outline" className="text-[10px] px-2 h-5 font-medium bg-background gap-1">
+                        <Calendar className="h-3 w-3" />
+                        FY {filterContext.year}
+                    </Badge>
+                    {filterContext.period && filterContext.period !== 'All' && (
+                        <Badge variant="secondary" className="text-[10px] px-2 h-5 font-medium">
+                            {filterContext.period}
+                        </Badge>
+                    )}
+                </CardFooter>
+            )}
         </Card>
     )
 
@@ -149,16 +170,30 @@ export function ROAWidget() {
                 </div>
             </SheetTrigger>
             <SheetContent className="w-full sm:max-w-md overflow-y-auto">
-                <SheetHeader className="pb-6 border-b">
+                <SheetHeader className="pb-6">
                     <div className="flex items-center gap-2 mb-2">
                         <div className="p-2 bg-emerald-50 dark:bg-emerald-900/20 rounded-lg text-emerald-600">
                             <TrendingUp className="h-5 w-5" />
                         </div>
                         <SheetTitle className="text-xl">Return on Assets (ROA)</SheetTitle>
                     </div>
-                    <SheetDescription className="text-left">
+                    <SheetDescription className="text-left mb-4">
                         Financial statement breakdown contributing to {data.roa_percentage}% ROA.
                     </SheetDescription>
+
+                    {filterContext && (
+                        <div className="flex items-center justify-between py-2 border-t border-b border-zinc-100 dark:border-zinc-800">
+                            <Badge variant="outline" className="text-[10px] px-2 h-5 font-medium gap-1">
+                                <Calendar className="h-3 w-3" />
+                                FY {filterContext.year}
+                            </Badge>
+                            {filterContext.period && filterContext.period !== 'All' && (
+                                <Badge variant="secondary" className="text-[10px] px-2 h-5 font-medium">
+                                    {filterContext.period}
+                                </Badge>
+                            )}
+                        </div>
+                    )}
                 </SheetHeader>
 
                 <div className="mt-8 space-y-8 pb-8">

@@ -1,0 +1,17 @@
+* 1) Overview Dashboard
+- You need to include a nice icon for filters that when cliked displays a nice side sheet with filter options for loading the overview data. 
+- Among the filters you can include is the Financial year and period filters
+- Please note that a user may select a financial year and a period OR only a financial year
+- Widgets : show the financial year and period(where applicable) in a nice badeges in the footer of each of the stats widget
+
+2) Edit each overall stat widget to also include the period badge on the right side of the widget footer (where applicable, when selected by user in filters), in addition to the Financial Year badge you have included on the left side of the stat widget footer. Please ensure this is done for each stat widget. See attached image docs/images/edit_stat_widget_add_period_badge_in_footer.png, for placement guidance. Then do something similar in terms of showing the FY and period badges for each detailed side sheet widget (see the attached image in docs/images/edit_stat_sidesheet_widget_add_fy_and_period_badges for placement guidance). Please ensure consistency in the placement of the FY and period badges across widgets  
+
+3) Great work, please add maximise window icons to the side sheet widgets so that the user can maximise the widget. 
+- The essence of this is that, I want the current overall summary detail data in the side sheet to be displayed in a maximised window.
+- The fullscreen sidesheet will be divided into pane-like parts, one on left and other on right
+- The current stats data(which I am calling Level 2, since the overall widget data is considered Level 1); The detail data (Level 2) in the side sheet modal should be on the left side of the fullscreen sidesheet, then the new Level 3 detail data should be on the right side. 
+- I am calling this Level 3 data because it will be based on the Level 2 data on the right side, it will give more details for each of the overall lables on the right side. For instance, a user should be able to know what is consitituting the Net Interest Income figure for that FY and/or period and so on for each of the overall stats.
+- On the right side, already place and segment the Level 3 details for each Level 2 stat into appropriate sections
+- Then further for good UX, make each of the Level 2 overal stats clickable so that when clicked they take the user to the detail data in that section, more like a Parallax page effect
+- Try the following dimensions of the two sides of the full screen sidesheet as a ratio of 30% (left side, current summary data) and 70% (right side, more detail data).
+-  Have you understood this requirement, before proceeding to try to implement
