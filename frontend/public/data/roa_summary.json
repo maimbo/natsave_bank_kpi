@@ -1,177 +1,153 @@
 [
     {
         "report_date": "2023-12-31",
-        "net_income": 120000.00,
-        "total_assets": 10000000.00,
-        "roa_percentage": 1.20,
+        "net_income": 145200000.00,
+        "total_assets": 12550000000.00,
+        "roa_percentage": 1.16,
         "drill_down": {
             "sections": [
                 {
-                    "title": "Profitability Analysis",
+                    "title": "Income Statement Analysis (YTD)",
                     "items": [
                         {
                             "label": "Net Interest Income",
-                            "value": "ZMW 185k",
+                            "value": "ZMW 685M",
                             "sub_items": [
                                 {
-                                    "label": "Interest on Loans",
-                                    "value": "ZMW 245k"
+                                    "label": "Interest Income",
+                                    "value": "ZMW 1,240M"
                                 },
                                 {
                                     "label": "Interest Expense",
-                                    "value": "ZMW (60k)"
+                                    "value": "ZMW (555M)"
                                 }
                             ]
                         },
                         {
-                            "label": "Net Fee & Commission",
-                            "value": "ZMW 42k",
+                            "label": "Non-Interest Revenue",
+                            "value": "ZMW 345M",
                             "sub_items": [
                                 {
-                                    "label": "Account Maintenance",
-                                    "value": "ZMW 15k"
+                                    "label": "Fees & Commissions",
+                                    "value": "ZMW 185M"
                                 },
                                 {
-                                    "label": "Transfer Fees",
-                                    "value": "ZMW 18k"
+                                    "label": "Foreign Exchange Trading",
+                                    "value": "ZMW 140M"
                                 },
                                 {
-                                    "label": "Card Fees",
-                                    "value": "ZMW 9k"
-                                }
-                            ]
-                        },
-                        {
-                            "label": "Other Operating Income",
-                            "value": "ZMW 12k",
-                            "sub_items": [
-                                {
-                                    "label": "FX Trading",
-                                    "value": "ZMW 8k"
-                                },
-                                {
-                                    "label": "Asset Disposal",
-                                    "value": "ZMW 4k"
+                                    "label": "Trade Finance Fees",
+                                    "value": "ZMW 20M"
                                 }
                             ]
                         },
                         {
                             "label": "Operating Expenses",
-                            "value": "ZMW (98k)",
+                            "value": "ZMW (580M)",
                             "sub_items": [
                                 {
-                                    "label": "Staff Costs",
-                                    "value": "ZMW (55k)"
+                                    "label": "Personnel Expenses",
+                                    "value": "ZMW (320M)"
                                 },
                                 {
-                                    "label": "Premises",
-                                    "value": "ZMW (22k)"
+                                    "label": "IT & Infrastructure",
+                                    "value": "ZMW (120M)"
                                 },
                                 {
-                                    "label": "Technology",
-                                    "value": "ZMW (21k)"
+                                    "label": "Depreciation",
+                                    "value": "ZMW (45M)"
+                                },
+                                {
+                                    "label": "Other Admin",
+                                    "value": "ZMW (95M)"
+                                }
+                            ]
+                        },
+                        {
+                            "label": "Impairment Charges",
+                            "value": "ZMW (85M)",
+                            "sub_items": [
+                                {
+                                    "label": "IFRS 9 ECL Provisions",
+                                    "value": "ZMW (75M)"
+                                },
+                                {
+                                    "label": "Write-offs (Net)",
+                                    "value": "ZMW (10M)"
                                 }
                             ]
                         }
                     ]
                 },
                 {
-                    "title": "Asset Composition",
+                    "title": "Balance Sheet Structure",
                     "items": [
                         {
-                            "label": "Cash & Balances (BoZ)",
-                            "value": "ZMW 1.2M",
+                            "label": "Total Assets",
+                            "value": "ZMW 12.55B",
                             "sub_items": [
                                 {
-                                    "label": "Vault Cash",
-                                    "value": "ZMW 400k"
+                                    "label": "Loans and Advances (Net)",
+                                    "value": "ZMW 7.2B"
                                 },
                                 {
-                                    "label": "BoZ Reserve",
-                                    "value": "ZMW 800k"
+                                    "label": "Govt Securities (T-Bills/Bonds)",
+                                    "value": "ZMW 3.8B"
+                                },
+                                {
+                                    "label": "Cash & Bank Placements",
+                                    "value": "ZMW 1.55B"
                                 }
                             ]
                         },
                         {
-                            "label": "Loans & Advances",
-                            "value": "ZMW 6.8M",
+                            "label": "Liabilities & Equity",
+                            "value": "ZMW 12.55B",
                             "sub_items": [
                                 {
-                                    "label": "Corporate",
-                                    "value": "ZMW 4.2M"
+                                    "label": "Customer Deposits",
+                                    "value": "ZMW 9.8B"
                                 },
                                 {
-                                    "label": "SME",
-                                    "value": "ZMW 1.5M"
+                                    "label": "Borrowings (Lines of Credit)",
+                                    "value": "ZMW 1.2B"
                                 },
                                 {
-                                    "label": "Retail",
-                                    "value": "ZMW 1.1M"
-                                }
-                            ]
-                        },
-                        {
-                            "label": "Investment Securities",
-                            "value": "ZMW 1.5M",
-                            "sub_items": [
-                                {
-                                    "label": "Government Bonds",
-                                    "value": "ZMW 1.2M"
-                                },
-                                {
-                                    "label": "Corporate Bonds",
-                                    "value": "ZMW 300k"
-                                }
-                            ]
-                        },
-                        {
-                            "label": "Property & Equipment",
-                            "value": "ZMW 500k",
-                            "sub_items": [
-                                {
-                                    "label": "Land & Buildings",
-                                    "value": "ZMW 350k"
-                                },
-                                {
-                                    "label": "IT Equipment",
-                                    "value": "ZMW 150k"
+                                    "label": "Shareholder Equity",
+                                    "value": "ZMW 1.55B"
                                 }
                             ]
                         }
                     ]
                 },
                 {
-                    "title": "Risk Metrics",
+                    "title": "Prudential Ratios",
                     "items": [
                         {
-                            "label": "Non-Performing Loans",
-                            "value": "3.2%",
+                            "label": "Asset Quality",
+                            "value": "NPL 5.2%",
                             "sub_items": [
                                 {
-                                    "label": "Sub-standard",
-                                    "value": "1.2%"
+                                    "label": "Gross NPL Ratio",
+                                    "value": "5.2%"
                                 },
                                 {
-                                    "label": "Doubtful",
-                                    "value": "1.5%"
-                                },
-                                {
-                                    "label": "Loss",
-                                    "value": "0.5%"
+                                    "label": "NPL Coverage Ratio",
+                                    "value": "78.0%"
                                 }
                             ]
                         },
                         {
-                            "label": "Cost-to-Income Ratio",
-                            "value": "43.1%",
+                            "label": "Efficiency",
+                            "value": "CIR 56.3%",
                             "sub_items": [
                                 {
-                                    "label": "Efficiency Target",
-                                    "value": "40%"
+                                    "label": "Cost to Income Ratio",
+                                    "value": "56.3%"
                                 },
                                 {
-                                    "label": "Peer Average",
-                                    "value": "45%"
+                                    "label": "JAWS Ratio",
+                                    "value": "2.1%"
                                 }
                             ]
                         }

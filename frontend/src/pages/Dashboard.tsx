@@ -1,9 +1,8 @@
 import { useEffect, useState } from "react"
-import { Link } from "react-router-dom"
+
 import { ROAWidget } from "@/components/kpis/ROAWidget"
 import { MetricWidget } from "@/components/kpis/MetricWidget"
 import { RevenueChart } from "@/components/kpis/RevenueChart"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import {
     Select,
@@ -20,7 +19,7 @@ import {
     SheetTitle,
     SheetTrigger,
 } from "@/components/ui/sheet"
-import { BarChart3, Users, ShieldCheck, Zap, FileInput, ChevronRight, ListFilter } from "lucide-react"
+import { BarChart3, Users, ShieldCheck, ListFilter } from "lucide-react"
 
 // ... (Existing interfaces MetricItem, MetricDrillDown, MetricData, DashboardData)
 
@@ -48,6 +47,7 @@ interface DashboardData {
     nim: MetricData
     active_customers: MetricData
     compliance_score: MetricData
+    revenue_details: any // Using specific type in component
     revenue_trend: { month: string; revenue: number }[]
 }
 
@@ -134,6 +134,20 @@ export function Dashboard() {
                                 </Select>
                             </div>
                         </div>
+                        <div className="flex flex-col gap-2 mt-4">
+                            <Button
+                                className="w-full"
+                                onClick={() => {
+                                    setLoading(true)
+                                    // Simulate network request/filtering delay
+                                    setTimeout(() => {
+                                        setLoading(false)
+                                    }, 800)
+                                }}
+                            >
+                                Apply Filters
+                            </Button>
+                        </div>
                     </SheetContent>
                 </Sheet>
             </div>
@@ -181,39 +195,14 @@ export function Dashboard() {
                 />
             </div>
 
-            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-7">
-                <RevenueChart data={data?.revenue_trend || []} loading={loading} filterContext={filterContext} />
-
-                <Card className="col-span-3 shadow-sm border-zinc-200 dark:border-zinc-800">
-                    <CardHeader>
-                        <CardTitle className="text-lg">Quick Actions</CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                        <div className="space-y-4">
-                            <Link to="/reports" className="flex items-center p-4 border rounded-xl hover:bg-zinc-50 dark:hover:bg-zinc-900 transition-all duration-200 cursor-pointer gap-4 group">
-                                <div className="p-3 bg-primary/10 rounded-xl text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
-                                    <Zap className="h-5 w-5" />
-                                </div>
-                                <div className="flex-1">
-                                    <p className="text-sm font-bold">Generate Daily Report</p>
-                                    <p className="text-xs text-muted-foreground">Export performance PDF for management</p>
-                                </div>
-                                <ChevronRight className="h-4 w-4 text-zinc-300 group-hover:text-primary transition-colors" />
-                            </Link>
-                            <Link to="/data-capture" className="flex items-center p-4 border rounded-xl hover:bg-zinc-50 dark:hover:bg-zinc-900 transition-all duration-200 cursor-pointer gap-4 group">
-                                <div className="p-3 bg-primary/10 rounded-xl text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
-                                    <FileInput className="h-5 w-5" />
-                                </div>
-                                <div className="flex-1">
-                                    <p className="text-sm font-bold">Capture KPI Data</p>
-                                    <p className="text-xs text-muted-foreground">Standardized manual entry form</p>
-                                </div>
-                                <ChevronRight className="h-4 w-4 text-zinc-300 group-hover:text-primary transition-colors" />
-                            </Link>
-                        </div>
-                    </CardContent>
-                </Card>
+            <div className="grid gap-6 grid-cols-1">
+                <RevenueChart
+                    data={data?.revenue_trend || []}
+                    details={data?.revenue_details}
+                    loading={loading}
+                    filterContext={filterContext}
+                />
             </div>
-        </div>
+        </div >
     )
 }

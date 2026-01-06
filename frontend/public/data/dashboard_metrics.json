@@ -1,204 +1,93 @@
 {
     "nim": {
-        "value": 5.8,
-        "change": 0.2,
+        "value": 6.8,
+        "change": 0.15,
         "trend": "up",
         "summary_details": [
             {
-                "label": "Interest Income",
-                "value": "ZMW 1.2M"
+                "label": "Total Int. Income",
+                "value": "ZMW 1.24B"
             },
             {
-                "label": "Interest Expense",
-                "value": "ZMW 400k"
+                "label": "Cost of Funds",
+                "value": "3.2%"
             }
         ],
         "drill_down": {
             "sections": [
                 {
-                    "title": "Yield on Assets",
+                    "title": "Yield Analysis",
                     "items": [
                         {
-                            "label": "SME & Retail Loans",
-                            "value": "12.4%",
+                            "label": "Yield on Loans (Avg)",
+                            "value": "14.5%",
                             "sub_items": [
                                 {
-                                    "label": "Personal Unsecured",
-                                    "value": "18.5%"
+                                    "label": "Corporate Term Loans",
+                                    "value": "11.5%"
+                                },
+                                {
+                                    "label": "SME Overdrafts",
+                                    "value": "18.2%"
+                                },
+                                {
+                                    "label": "Retail Personal Loans",
+                                    "value": "24.5%"
                                 },
                                 {
                                     "label": "Mortgages",
-                                    "value": "11.2%"
-                                },
-                                {
-                                    "label": "Vehicle Finance",
-                                    "value": "13.8%"
-                                },
-                                {
-                                    "label": "SME Working Capital",
-                                    "value": "14.5%"
+                                    "value": "12.0%"
                                 }
                             ]
                         },
                         {
-                            "label": "Corporate Loans",
-                            "value": "9.8%",
+                            "label": "Yield on Securities",
+                            "value": "15.2%",
                             "sub_items": [
                                 {
-                                    "label": "Mining Sector",
-                                    "value": "8.5%"
+                                    "label": "Treasury Bills (Weighted)",
+                                    "value": "14.8%"
                                 },
                                 {
-                                    "label": "Agri-Business",
-                                    "value": "10.2%"
-                                },
-                                {
-                                    "label": "Manufacturing",
-                                    "value": "9.5%"
-                                },
-                                {
-                                    "label": "Trade Finance",
-                                    "value": "11.0%"
-                                }
-                            ]
-                        },
-                        {
-                            "label": "Government Securities",
-                            "value": "14.2%",
-                            "sub_items": [
-                                {
-                                    "label": "Treasury Bills (91d)",
-                                    "value": "13.5%"
-                                },
-                                {
-                                    "label": "Treasury Bills (182d)",
-                                    "value": "14.1%"
-                                },
-                                {
-                                    "label": "GRZ Bonds (3yr)",
-                                    "value": "15.2%"
-                                },
-                                {
-                                    "label": "GRZ Bonds (5yr)",
+                                    "label": "GRZ Bonds (Fixed)",
                                     "value": "16.5%"
                                 }
                             ]
-                        },
-                        {
-                            "label": "Bank Placements",
-                            "value": "4.5%",
-                            "sub_items": [
-                                {
-                                    "label": "Overnight Lending",
-                                    "value": "4.2%"
-                                },
-                                {
-                                    "label": "Term Deposits (Local)",
-                                    "value": "5.1%"
-                                },
-                                {
-                                    "label": "Foreign Placements",
-                                    "value": "3.8%"
-                                }
-                            ]
                         }
                     ]
                 },
                 {
-                    "title": "Cost of Funds",
+                    "title": "Funding Cost Analysis",
                     "items": [
                         {
-                            "label": "Savings Deposits",
-                            "value": "2.1%",
+                            "label": "Cost of Deposits",
+                            "value": "3.1%",
                             "sub_items": [
                                 {
-                                    "label": "Ordinary Savings",
-                                    "value": "1.5%"
+                                    "label": "Current/Cheque (CASA)",
+                                    "value": "0.0%"
                                 },
                                 {
-                                    "label": "Premium Savers",
-                                    "value": "3.2%"
+                                    "label": "Savings Accounts",
+                                    "value": "2.5%"
                                 },
                                 {
-                                    "label": "Student Accounts",
-                                    "value": "0.5%"
-                                },
-                                {
-                                    "label": "Village Banking",
-                                    "value": "2.8%"
-                                }
-                            ]
-                        },
-                        {
-                            "label": "Term Deposits",
-                            "value": "6.5%",
-                            "sub_items": [
-                                {
-                                    "label": "Fixed Deposit (30d)",
-                                    "value": "5.5%"
-                                },
-                                {
-                                    "label": "Fixed Deposit (90d)",
-                                    "value": "6.8%"
-                                },
-                                {
-                                    "label": "Fixed Deposit (1yr)",
+                                    "label": "Fixed Term Deposits",
                                     "value": "8.5%"
-                                },
-                                {
-                                    "label": "Corporate Bulk",
-                                    "value": "7.2%"
                                 }
                             ]
                         },
                         {
-                            "label": "Interbank Borrowing",
-                            "value": "8.2%",
+                            "label": "Wholesale Funding",
+                            "value": "9.2%",
                             "sub_items": [
                                 {
-                                    "label": "BoZ Overnight",
-                                    "value": "9.0%"
+                                    "label": "Interbank Borrowing",
+                                    "value": "9.5%"
                                 },
                                 {
-                                    "label": "Local Bank Line",
-                                    "value": "7.8%"
-                                },
-                                {
-                                    "label": "Repo Agreement",
-                                    "value": "8.1%"
-                                }
-                            ]
-                        }
-                    ]
-                },
-                {
-                    "title": "Spread Analysis",
-                    "items": [
-                        {
-                            "label": "Gross Interest Spread",
-                            "value": "6.3%",
-                            "sub_items": [
-                                {
-                                    "label": "Local Currency Spread",
-                                    "value": "7.1%"
-                                },
-                                {
-                                    "label": "Foreign Currency Spread",
-                                    "value": "4.5%"
-                                }
-                            ]
-                        },
-                        {
-                            "label": "Net Margin After Tax",
-                            "value": "4.2%",
-                            "sub_items": [
-                                {
-                                    "label": "Effective Tax Rate",
-                                    "value": "35%"
-                                },
-                                {
-                                    "label": "Risk Adjusted Margin",
-                                    "value": "3.8%"
+                                    "label": "Long-term Debt",
+                                    "value": "8.5%"
                                 }
                             ]
                         }
@@ -208,165 +97,90 @@
         }
     },
     "active_customers": {
-        "value": 12450,
-        "change": 150,
+        "value": 142500,
+        "change": 1250,
         "trend": "up",
         "summary_details": [
             {
-                "label": "Retail",
-                "value": "10,500"
+                "label": "Digital Active",
+                "value": "68%"
             },
             {
-                "label": "Corporate",
-                "value": "1,950"
+                "label": "New (MTD)",
+                "value": "+2,400"
             }
         ],
         "drill_down": {
             "sections": [
                 {
-                    "title": "Customer Segments",
+                    "title": "Segment Distribution",
                     "items": [
                         {
-                            "label": "Mass Market",
-                            "value": "8,200",
+                            "label": "Retail Banking",
+                            "value": "125,000",
                             "sub_items": [
                                 {
-                                    "label": "Students",
-                                    "value": "2,400"
+                                    "label": "Mass Market",
+                                    "value": "95,000"
                                 },
                                 {
-                                    "label": "Employeed",
-                                    "value": "3,800"
-                                },
-                                {
-                                    "label": "Informal Sector",
-                                    "value": "2,000"
-                                }
-                            ]
-                        },
-                        {
-                            "label": "Premier/HNW",
-                            "value": "2,300",
-                            "sub_items": [
-                                {
-                                    "label": "Affluent",
-                                    "value": "1,500"
+                                    "label": "Affluent / Prestige",
+                                    "value": "25,000"
                                 },
                                 {
                                     "label": "High Net Worth",
-                                    "value": "800"
+                                    "value": "5,000"
                                 }
                             ]
                         },
                         {
-                            "label": "SME Business",
-                            "value": "1,600",
+                            "label": "Business Banking",
+                            "value": "17,500",
                             "sub_items": [
                                 {
-                                    "label": "Sole Trader",
-                                    "value": "950"
+                                    "label": "SME / Sole Traders",
+                                    "value": "15,200"
                                 },
                                 {
-                                    "label": "Partnership",
-                                    "value": "320"
+                                    "label": "Local Corporates",
+                                    "value": "2,100"
                                 },
                                 {
-                                    "label": "Limited Company",
-                                    "value": "330"
-                                }
-                            ]
-                        },
-                        {
-                            "label": "Large Corporate",
-                            "value": "350",
-                            "sub_items": [
-                                {
-                                    "label": "Local Corporate",
-                                    "value": "210"
-                                },
-                                {
-                                    "label": "MNCs",
-                                    "value": "140"
+                                    "label": "Multinationals",
+                                    "value": "200"
                                 }
                             ]
                         }
                     ]
                 },
                 {
-                    "title": "Activity Metrics",
+                    "title": "Channel Activity (30d)",
                     "items": [
                         {
-                            "label": "Active Monthly Users",
-                            "value": "88%",
+                            "label": "Digital Users",
+                            "value": "96,500",
                             "sub_items": [
                                 {
                                     "label": "Mobile App",
-                                    "value": "65%"
+                                    "value": "82,000"
                                 },
                                 {
                                     "label": "Internet Banking",
-                                    "value": "23%"
+                                    "value": "14,500"
                                 }
                             ]
                         },
                         {
-                            "label": "Inactive Account (90d)",
-                            "value": "1,494",
+                            "label": "Branch / Physical",
+                            "value": "45,000",
                             "sub_items": [
                                 {
-                                    "label": "Dormant",
-                                    "value": "450"
+                                    "label": "Teller Transactions",
+                                    "value": "35,000"
                                 },
                                 {
-                                    "label": "Unclaimed",
-                                    "value": "1,044"
-                                }
-                            ]
-                        },
-                        {
-                            "label": "Customer Churn (MTD)",
-                            "value": "0.4%",
-                            "sub_items": [
-                                {
-                                    "label": "Voluntary",
-                                    "value": "0.1%"
-                                },
-                                {
-                                    "label": "Involuntary",
-                                    "value": "0.3%"
-                                }
-                            ]
-                        }
-                    ]
-                },
-                {
-                    "title": "Product Penetration",
-                    "items": [
-                        {
-                            "label": "Single Product Users",
-                            "value": "4,200",
-                            "sub_items": [
-                                {
-                                    "label": "Savings Only",
-                                    "value": "3,100"
-                                },
-                                {
-                                    "label": "Current Only",
-                                    "value": "1,100"
-                                }
-                            ]
-                        },
-                        {
-                            "label": "Multi-Product (3+)",
-                            "value": "3,150",
-                            "sub_items": [
-                                {
-                                    "label": "Main Banked",
-                                    "value": "1,800"
-                                },
-                                {
-                                    "label": "Cross-Sold",
-                                    "value": "1,350"
+                                    "label": "In-Branch Service",
+                                    "value": "10,000"
                                 }
                             ]
                         }
@@ -376,129 +190,203 @@
         }
     },
     "compliance_score": {
-        "value": 94,
-        "change": -1,
-        "trend": "down",
+        "value": 98.5,
+        "change": 0.5,
+        "trend": "up",
         "summary_details": [
             {
-                "label": "Pending Issues",
-                "value": "2"
+                "label": "LCR",
+                "value": "145%"
             },
             {
-                "label": "Audits Passed",
-                "value": "14/15"
+                "label": "CAR",
+                "value": "18.2%"
             }
         ],
         "drill_down": {
             "sections": [
                 {
-                    "title": "Regulatory Ratios",
+                    "title": "Liquidity Ratios",
                     "items": [
                         {
                             "label": "Liquidity Coverage Ratio",
-                            "value": "122%",
+                            "value": "145%",
                             "sub_items": [
                                 {
-                                    "label": "HQLA Stock",
-                                    "value": "125%"
+                                    "label": "High Quality Liquid Assets",
+                                    "value": "ZMW 1.8B"
                                 },
                                 {
-                                    "label": "Net Cash Outflow",
-                                    "value": "119%"
+                                    "label": "Net Cash Outflows (30d)",
+                                    "value": "ZMW 1.2B"
+                                },
+                                {
+                                    "label": "Regulatory Min.",
+                                    "value": "100%"
                                 }
                             ]
                         },
                         {
                             "label": "Net Stable Funding Ratio",
-                            "value": "108%",
+                            "value": "122%",
                             "sub_items": [
                                 {
                                     "label": "Available Stable Funding",
-                                    "value": "110%"
+                                    "value": "ZMW 10.5B"
                                 },
                                 {
                                     "label": "Required Stable Funding",
-                                    "value": "106%"
+                                    "value": "ZMW 8.6B"
                                 }
                             ]
-                        },
+                        }
+                    ]
+                },
+                {
+                    "title": "Capital Adequacy",
+                    "items": [
                         {
                             "label": "Capital Adequacy Ratio",
-                            "value": "18.5%",
+                            "value": "18.2%",
                             "sub_items": [
                                 {
                                     "label": "Tier 1 Capital",
-                                    "value": "14.2%"
+                                    "value": "15.5%"
                                 },
                                 {
                                     "label": "Tier 2 Capital",
-                                    "value": "4.3%"
+                                    "value": "2.7%"
+                                },
+                                {
+                                    "label": "BoZ Minimum",
+                                    "value": "10.0%"
+                                }
+                            ]
+                        },
+                        {
+                            "label": "Leverage Ratio",
+                            "value": "8.5%",
+                            "sub_items": [
+                                {
+                                    "label": "Tier 1 Capital",
+                                    "value": "ZMW 1.55B"
+                                },
+                                {
+                                    "label": "Total Exposure",
+                                    "value": "ZMW 18.2B"
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    },
+    "revenue_details": {
+        "value": "ZMW 1.03B",
+        "change": "+12%",
+        "trend": "up",
+        "drill_down": {
+            "sections": [
+                {
+                    "title": "Revenue Composition",
+                    "items": [
+                        {
+                            "label": "Net Interest Income",
+                            "value": "ZMW 685M",
+                            "sub_items": [
+                                {
+                                    "label": "Corp. Term Loans",
+                                    "value": "ZMW 320M"
+                                },
+                                {
+                                    "label": "SME Overdrafts",
+                                    "value": "ZMW 150M"
+                                },
+                                {
+                                    "label": "Treasury Bills Yield",
+                                    "value": "ZMW 110M"
+                                },
+                                {
+                                    "label": "Mortgages",
+                                    "value": "ZMW 105M"
+                                }
+                            ]
+                        },
+                        {
+                            "label": "Non-Interest Revenue",
+                            "value": "ZMW 345M",
+                            "sub_items": [
+                                {
+                                    "label": "Transactional Fees",
+                                    "value": "ZMW 145M"
+                                },
+                                {
+                                    "label": "Forex Trading Income",
+                                    "value": "ZMW 140M"
+                                },
+                                {
+                                    "label": "Trade Finance Fees",
+                                    "value": "ZMW 40M"
+                                },
+                                {
+                                    "label": "Digital Banking Fees",
+                                    "value": "ZMW 20M"
                                 }
                             ]
                         }
                     ]
                 },
                 {
-                    "title": "Audit Tracking",
+                    "title": "Regional Performance",
                     "items": [
                         {
-                            "label": "Internal Audit Findings",
-                            "value": "5 Resolved",
+                            "label": "Lusaka Province",
+                            "value": "ZMW 680M",
                             "sub_items": [
                                 {
-                                    "label": "IT Security",
-                                    "value": "2"
+                                    "label": "Lusaka Main Branch",
+                                    "value": "ZMW 220M"
                                 },
                                 {
-                                    "label": "Operations",
-                                    "value": "3"
+                                    "label": "Corporate Dept.",
+                                    "value": "ZMW 350M"
+                                },
+                                {
+                                    "label": "Manda Hill Retail",
+                                    "value": "ZMW 110M"
                                 }
                             ]
                         },
                         {
-                            "label": "BoZ On-site Feedback",
-                            "value": "2 Pending",
+                            "label": "Copperbelt Province",
+                            "value": "ZMW 250M",
                             "sub_items": [
                                 {
-                                    "label": "Governance",
-                                    "value": "1"
+                                    "label": "Ndola Branch",
+                                    "value": "ZMW 100M"
                                 },
                                 {
-                                    "label": "Consumer Protection",
-                                    "value": "1"
-                                }
-                            ]
-                        }
-                    ]
-                },
-                {
-                    "title": "AML/KYC Status",
-                    "items": [
-                        {
-                            "label": "KYC Completion Rate",
-                            "value": "99.4%",
-                            "sub_items": [
-                                {
-                                    "label": "Retail",
-                                    "value": "99.8%"
+                                    "label": "Kitwe Branch",
+                                    "value": "ZMW 110M"
                                 },
                                 {
-                                    "label": "Corporate",
-                                    "value": "98.1%"
+                                    "label": "Chingola",
+                                    "value": "ZMW 40M"
                                 }
                             ]
                         },
                         {
-                            "label": "Suspicious Activity Alerts",
-                            "value": "12 New",
+                            "label": "Other Regions",
+                            "value": "ZMW 100M",
                             "sub_items": [
                                 {
-                                    "label": "High Risk",
-                                    "value": "2"
+                                    "label": "Livingstone",
+                                    "value": "ZMW 45M"
                                 },
                                 {
-                                    "label": "Medium Risk",
-                                    "value": "10"
+                                    "label": "Solwezi",
+                                    "value": "ZMW 55M"
                                 }
                             ]
                         }
@@ -509,28 +397,52 @@
     },
     "revenue_trend": [
         {
+            "month": "Jan",
+            "revenue": 82000000
+        },
+        {
+            "month": "Feb",
+            "revenue": 84500000
+        },
+        {
+            "month": "Mar",
+            "revenue": 81000000
+        },
+        {
+            "month": "Apr",
+            "revenue": 86000000
+        },
+        {
+            "month": "May",
+            "revenue": 88000000
+        },
+        {
+            "month": "Jun",
+            "revenue": 92000000
+        },
+        {
             "month": "Jul",
-            "revenue": 450000
+            "revenue": 89000000
         },
         {
             "month": "Aug",
-            "revenue": 480000
+            "revenue": 90500000
         },
         {
             "month": "Sep",
-            "revenue": 470000
+            "revenue": 87000000
         },
         {
             "month": "Oct",
-            "revenue": 520000
+            "revenue": 94000000
         },
         {
             "month": "Nov",
-            "revenue": 510000
+            "revenue": 96000000
         },
         {
             "month": "Dec",
-            "revenue": 580000
+            "revenue": 98000000
         }
     ]
 }

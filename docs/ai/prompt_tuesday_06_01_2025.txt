@@ -17,4 +17,4 @@
 -  Have you understood this requirement, before proceeding to try to implement
 
 
-4) 
+4) Complete the Dashboard Filters side widget. a) Add a button under the filters button to actually tirgger the generation of the dashboard stats based on the selected filters. b) 
